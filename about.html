@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — NIL Financial Management Agency</title>
+  <meta name="description" content="Learn about the NIL Financial Management Agency — our mission, leadership team, core values, and commitment to athlete-first financial protection." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .mission-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .mission-visual {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-light) 100%);
+      border-radius: var(--radius-xl);
+      padding: 56px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .mission-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 80% 20%, rgba(200,168,75,0.12) 0%, transparent 65%);
+    }
+    .mission-stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      position: relative;
+    }
+    .mission-stat-box {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-md);
+      padding: 24px 20px;
+    }
+    .mission-stat-box .num {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .mission-stat-box p {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.5);
+      margin: 0;
+    }
+    .mission-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    /* Team */
+    .team-full-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+    .team-full-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-xl);
+      padding: 40px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 32px;
+      align-items: start;
+      transition: var(--transition);
+    }
+    .team-full-card:hover {
+      box-shadow: var(--shadow-lg);
+      border-color: var(--gold-light);
+      transform: translateY(-3px);
+    }
+    .team-avatar-lg {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+      border: 3px solid var(--gold-pale);
+      flex-shrink: 0;
+    }
+    .team-full-info h3 { margin-bottom: 4px; font-size: 1.2rem; }
+    .team-role-badge {
+      display: inline-block;
+      background: rgba(200,168,75,0.1);
+      border: 1px solid rgba(200,168,75,0.25);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 100px;
+      margin-bottom: 14px;
+    }
+    .team-full-info p { font-size: 0.9rem; line-height: 1.65; }
+    .team-responsibilities {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .team-resp-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.83rem;
+      color: var(--text-light);
+    }
+    .team-resp-item::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* Outsourced */
+    .outsourced-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .outsource-card {
+      background: var(--off-white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      text-align: center;
+    }
+    .outsource-icon {
+      width: 56px;
+      height: 56px;
+      background: rgba(200,168,75,0.1);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      color: var(--gold);
+    }
+    .outsource-icon svg { width: 24px; height: 24px; }
+    .outsource-card h4 { margin-bottom: 8px; font-size: 1rem; }
+    .outsource-card p { font-size: 0.85rem; }
+
+    /* CSR */
+    .csr-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .csr-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      transition: var(--transition);
+    }
+    .csr-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .csr-icon-wrap {
+      width: 52px;
+      height: 52px;
+      background: rgba(200,168,75,0.1);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      color: var(--gold);
+    }
+    .csr-icon-wrap svg { width: 24px; height: 24px; }
+    .csr-card h4 { margin-bottom: 10px; }
+    .csr-card p { font-size: 0.88rem; }
+
+    @media (max-width: 768px) {
+      .mission-split { grid-template-columns: 1fr; gap: 40px; }
+      .team-full-grid { grid-template-columns: 1fr; }
+      .team-full-card { grid-template-columns: 1fr; }
+      .team-avatar-lg { margin: 0 auto; }
+      .outsourced-grid { grid-template-columns: 1fr; }
+      .csr-grid { grid-template-columns: 1fr; }
+      .values-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav id="navbar" class="light-page">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-main">NIL Financial</span>
+      <span class="logo-sub">Management Agency</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="about.html" class="active">About</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="contact.html">Contact</a>
+      <a href="contact.html" class="nav-cta">Get Started</a>
+    </div>
+    <button class="nav-mobile-btn" id="nav-mobile-btn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="nav-drawer" id="nav-drawer">
+  <a href="index.html">Home</a>
+  <a href="services.html">Services</a>
+  <a href="about.html">About</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="contact.html">Contact</a>
+  <a href="contact.html" class="drawer-cta">Get Started — Free Review</a>
+</div>
+
+<!-- ==================== PAGE HERO ==================== -->
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <span class="current">About</span>
+      </div>
+      <div class="section-label">Our Story</div>
+      <h1>Built to Protect the Athletes Who Weren't Protected Before</h1>
+      <p class="lead">The NIL landscape opened massive opportunities for college athletes — but left most of them exposed. We exist to close that gap.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== MISSION ==================== -->
+<section class="section">
+  <div class="container">
+    <div class="mission-split">
+      <div class="fade-up">
+        <div class="section-label">Our Mission</div>
+        <h2>Redefining How Athletes Approach NIL Opportunity</h2>
+        <div class="divider"></div>
+        <p class="lead">NIL income shouldn't just be a short-term revenue source. Managed properly, it becomes a structured financial asset that builds long-term security.</p>
+        <p style="margin-top: 16px;">Our mission is to provide the professional infrastructure college athletes need to turn NIL contracts into a foundation — not just a windfall. We do that by combining the three disciplines athletes need most — contract law, compliance oversight, and financial planning — into one integrated, athlete-first service.</p>
+        <p style="margin-top: 16px;">We operate as a Limited Liability Company with a formal ethical code of conduct, licensed professional oversight, and a culture of accountability that athletes and their families can trust.</p>
+      </div>
+      <div class="fade-up delay-2">
+        <div class="mission-visual">
+          <div class="mission-label">By the Numbers</div>
+          <div class="mission-stat-grid">
+            <div class="mission-stat-box">
+              <div class="num">5%</div>
+              <p>Flat commission — industry's most transparent rate</p>
+            </div>
+            <div class="mission-stat-box">
+              <div class="num">0%</div>
+              <p>Target compliance violation rate across all managed contracts</p>
+            </div>
+            <div class="mission-stat-box">
+              <div class="num">48h</div>
+              <p>Guaranteed contract review turnaround via SLA</p>
+            </div>
+            <div class="mission-stat-box">
+              <div class="num">15:1</div>
+              <p>Client lifetime value to acquisition cost ratio</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VALUES ==================== -->
+<section class="section bg-off-white" id="values">
+  <div class="container">
+    <div class="section-header centered fade-up">
+      <div class="section-label">Core Values</div>
+      <h2>What We Stand For</h2>
+      <p>These aren't marketing statements. They are operational commitments that shape how we structure agreements, hire staff, and make decisions for our clients.</p>
+    </div>
+
+    <div class="values-grid">
+      <div class="value-card fade-up delay-1">
+        <div class="value-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <h4>Athlete-First</h4>
+        <p>Every decision is evaluated through the lens of the athlete's long-term interests — not deal volume, not revenue targets. When client protection and agency convenience conflict, protection wins.</p>
+      </div>
+      <div class="value-card fade-up delay-2">
+        <div class="value-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <h4>Transparency</h4>
+        <p>Open 5% commission, no hidden fees, no upsell packages. We provide clear, honest explanations of every contract clause and financial implication so athletes make fully informed decisions.</p>
+      </div>
+      <div class="value-card fade-up delay-3">
+        <div class="value-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6H2l3 6a3 3 0 0 0 6 0"/><path d="M22 6h-6l3 6a3 3 0 0 0 6 0"/><line x1="12" y1="2" x2="12" y2="22"/><path d="M9 22h6"/></svg>
+        </div>
+        <h4>Integrity &amp; Ethics</h4>
+        <p>A formal code of conduct governs how we operate, partner, and represent athletes. We require background screenings of all parties and enforce morality clauses across our agreements.</p>
+      </div>
+      <div class="value-card fade-up delay-1">
+        <div class="value-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <h4>Accountability</h4>
+        <p>Standardized processes. Mandatory licensed legal review on every contract. Semi-annual internal audits. We hold ourselves to the same standards we enforce for our clients.</p>
+      </div>
+      <div class="value-card fade-up delay-2">
+        <div class="value-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        <h4>Financial Responsibility</h4>
+        <p>We don't just manage contracts — we build financial literacy. Every client leaves our onboarding understanding their tax obligations, income variability, and budgeting plan.</p>
+      </div>
+      <div class="value-card fade-up delay-3">
+        <div class="value-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        </div>
+        <h4>Compliance-Driven</h4>
+        <p>Zero tolerance for eligibility-threatening violations. Every deal is cross-referenced against NCAA, conference, state, and institutional rules before an athlete signs anything.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== LEADERSHIP TEAM ==================== -->
+<section class="section" id="team">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-label">Leadership Team</div>
+      <h2>The People Behind Your Protection</h2>
+      <p class="lead">Our core team combines legal oversight, financial expertise, and client relationship management under one coordinated structure — built for the complexity of modern NIL management.</p>
+    </div>
+
+    <div class="team-full-grid">
+      <!-- Managing Director -->
+      <div class="team-full-card fade-up delay-1">
+        <div class="team-avatar-lg">MD</div>
+        <div class="team-full-info">
+          <h3>Managing Director</h3>
+          <div class="team-role-badge">Executive Leadership</div>
+          <p>The strategic compass of the agency. The Managing Director oversees all departmental operations, drives client acquisition and strategic partnerships, and maintains ethical and compliance alignment across the organization.</p>
+          <div class="team-responsibilities">
+            <div class="team-resp-item">Strategic direction and company vision</div>
+            <div class="team-resp-item">Client acquisition and partnership development</div>
+            <div class="team-resp-item">Departmental oversight and performance review</div>
+            <div class="team-resp-item">Ethical and regulatory compliance alignment</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Director of Compliance & Legal -->
+      <div class="team-full-card fade-up delay-2">
+        <div class="team-avatar-lg">CL</div>
+        <div class="team-full-info">
+          <h3>Director of Compliance &amp; Legal Affairs</h3>
+          <div class="team-role-badge">Compliance &amp; Legal</div>
+          <p>The final authority on all compliance decisions. This role leads NIL regulatory monitoring, contract compliance review, and legal process management — ensuring every client deal meets applicable rules before execution.</p>
+          <div class="team-responsibilities">
+            <div class="team-resp-item">Real-time NIL regulation monitoring across all jurisdictions</div>
+            <div class="team-resp-item">Contract compliance review and sign-off authority</div>
+            <div class="team-resp-item">Legal process management and licensed counsel coordination</div>
+            <div class="team-resp-item">Eligibility risk assessment and advisory</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Financial Operations Manager -->
+      <div class="team-full-card fade-up delay-3">
+        <div class="team-avatar-lg">FO</div>
+        <div class="team-full-info">
+          <h3>Financial Operations Manager</h3>
+          <div class="team-role-badge">Finance &amp; Operations</div>
+          <p>The financial engine of the agency. This role delivers all financial guidance and coaching directly tied to client contracts, coordinates tax preparation, tracks income streams, and liaises with our outsourced CPA professionals.</p>
+          <div class="team-responsibilities">
+            <div class="team-resp-item">Athlete financial guidance and contract-tied budgeting</div>
+            <div class="team-resp-item">Income tracking and payment management</div>
+            <div class="team-resp-item">Tax readiness coordination and reserve fund oversight</div>
+            <div class="team-resp-item">External CPA and accounting firm liaison</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Client Relations Manager -->
+      <div class="team-full-card fade-up delay-4">
+        <div class="team-avatar-lg">CR</div>
+        <div class="team-full-info">
+          <h3>Client Relations Manager</h3>
+          <div class="team-role-badge">Client Success</div>
+          <p>The primary point of contact for every athlete. This role manages the full client experience — from onboarding through ongoing communications — ensuring athletes and their families always feel heard, supported, and informed.</p>
+          <div class="team-responsibilities">
+            <div class="team-resp-item">Athlete onboarding and relationship management</div>
+            <div class="team-resp-item">Primary communications and scheduling</div>
+            <div class="team-resp-item">Client satisfaction monitoring (NPS target: 70+)</div>
+            <div class="team-resp-item">Family and guardian communication support</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Outsourced Services -->
+    <div class="mt-48 fade-up">
+      <h3 style="margin-bottom: 8px;">Professional Services Network</h3>
+      <p style="margin-bottom: 32px;">To maintain cost efficiency while ensuring institutional-quality oversight, we engage specialized partners for the following functions:</p>
+      <div class="outsourced-grid">
+        <div class="outsource-card">
+          <div class="outsource-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <h4>Licensed Contract Attorneys</h4>
+          <p>All finalized contracts are reviewed and cleared by licensed legal counsel before athlete signature.</p>
+        </div>
+        <div class="outsource-card">
+          <div class="outsource-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <h4>CPA &amp; Tax Professionals</h4>
+          <p>Certified public accountants provide tax filing, advisory, and compliance services for all athlete clients.</p>
+        </div>
+        <div class="outsource-card">
+          <div class="outsource-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h4>Cybersecurity Consultants</h4>
+          <p>Ongoing security audits, encrypted data infrastructure, and breach response protocols protecting sensitive athlete data.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CSR ==================== -->
+<section class="section bg-off-white">
+  <div class="container">
+    <div class="section-header centered fade-up">
+      <div class="section-label">Corporate Responsibility</div>
+      <h2>Beyond Our Clients</h2>
+      <p>Our responsibility extends past the athletes we represent. We are committed to the broader sports community and to responsible operations.</p>
+    </div>
+
+    <div class="csr-grid">
+      <div class="csr-card fade-up delay-1">
+        <div class="csr-icon-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <h4>Free Financial Literacy Workshops</h4>
+        <p>We offer supplemental financial literacy workshops open to non-client athletes and student communities — because the knowledge gap in NIL income management extends far beyond our client roster.</p>
+      </div>
+      <div class="csr-card fade-up delay-2">
+        <div class="csr-icon-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h4>Community Sports Partnerships</h4>
+        <p>We actively partner with community sports programs and youth athletics organizations to extend our financial education mission to athletes at every stage of development.</p>
+      </div>
+      <div class="csr-card fade-up delay-3">
+        <div class="csr-icon-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+        </div>
+        <h4>Sustainable Operations</h4>
+        <p>As a digital-first, remote organization, we actively minimize paper use, unnecessary travel, and our energy footprint — building a sustainable operational model from day one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CTA BANNER ==================== -->
+<section class="cta-banner">
+  <div class="container">
+    <h2>Join Athletes Who Are Protected</h2>
+    <p>You've worked your entire career to earn NIL opportunities. Let us make sure every contract you sign reflects that work — and protects the future you're building.</p>
+    <div class="cta-actions">
+      <a href="contact.html" class="btn btn-primary btn-lg">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        Schedule a Consultation
+      </a>
+      <a href="services.html" class="btn btn-secondary">Explore Our Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-main">NIL Financial</span>
+        <span class="logo-sub">Management Agency LLC</span>
+        <p>The athlete-first NIL contract authority. Professional contract protection, compliance monitoring, and financial guidance for college athletes.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="services.html">Contract Negotiation</a></li>
+          <li><a href="services.html">Compliance Monitoring</a></li>
+          <li><a href="services.html">Financial Guidance</a></li>
+          <li><a href="services.html">Payment Tracking</a></li>
+          <li><a href="services.html">Transfer Management</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="#team">Leadership Team</a></li>
+          <li><a href="#values">Our Values</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Get Started</h5>
+        <ul>
+          <li><a href="contact.html">Free Contract Review</a></li>
+          <li><a href="contact.html">Schedule Consultation</a></li>
+          <li><a href="contact.html#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 NIL Financial Management Agency LLC. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Compliance Disclosure</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

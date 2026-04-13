@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — NIL Financial Management Agency</title>
+  <meta name="description" content="Schedule a free NIL contract review or consultation with the NIL Financial Management Agency. We respond within 24 hours." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .intake-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .intake-step {
+      padding: 36px 28px;
+      border-right: 1px solid var(--gray-200);
+      position: relative;
+    }
+    .intake-step:last-child { border-right: none; }
+    .intake-step-num {
+      width: 40px;
+      height: 40px;
+      background: var(--navy-dark);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .intake-step h4 { margin-bottom: 8px; font-size: 0.95rem; }
+    .intake-step p { font-size: 0.82rem; }
+    .intake-step-arrow {
+      position: absolute;
+      top: 50%;
+      right: -10px;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+      font-size: 0.6rem;
+      color: var(--navy-dark);
+      font-weight: 900;
+    }
+    .intake-step:last-child .intake-step-arrow { display: none; }
+
+    .contact-info-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .contact-info-card {
+      background: var(--off-white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      transition: var(--transition);
+    }
+    .contact-info-card:hover {
+      border-color: var(--gold-light);
+      box-shadow: var(--shadow-sm);
+    }
+    .contact-info-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(200,168,75,0.1);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .contact-info-icon svg { width: 22px; height: 22px; }
+    .contact-info-text h5 {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .contact-info-text p {
+      font-size: 0.95rem;
+      color: var(--text);
+      font-weight: 600;
+      margin: 0;
+    }
+    .contact-info-text span {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      font-weight: 400;
+    }
+
+    .response-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(200,168,75,0.1);
+      border: 1px solid rgba(200,168,75,0.25);
+      border-radius: 100px;
+      padding: 8px 16px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+    .response-badge .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+
+    .who-we-help {
+      margin-top: 32px;
+      padding-top: 28px;
+      border-top: 1px solid var(--gray-200);
+    }
+    .who-we-help h5 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      margin-bottom: 14px;
+    }
+    .who-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .who-tag {
+      display: inline-block;
+      background: var(--off-white);
+      border: 1px solid var(--gray-200);
+      border-radius: 100px;
+      padding: 5px 14px;
+      font-size: 0.8rem;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .form-section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 28px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .form-section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--gray-200);
+    }
+    .form-section-label:first-child { margin-top: 0; }
+
+    @media (max-width: 1024px) {
+      .intake-steps { grid-template-columns: repeat(2, 1fr); }
+      .intake-step:nth-child(2) { border-right: none; }
+      .intake-step:nth-child(1),
+      .intake-step:nth-child(2) { border-bottom: 1px solid var(--gray-200); }
+      .intake-step:nth-child(2) .intake-step-arrow { display: none; }
+    }
+    @media (max-width: 768px) {
+      .intake-steps { grid-template-columns: 1fr; }
+      .intake-step { border-right: none; border-bottom: 1px solid var(--gray-200); }
+      .intake-step:last-child { border-bottom: none; }
+      .intake-step .intake-step-arrow { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav id="navbar" class="light-page">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-main">NIL Financial</span>
+      <span class="logo-sub">Management Agency</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="contact.html" class="active">Contact</a>
+      <a href="contact.html" class="nav-cta">Get Started</a>
+    </div>
+    <button class="nav-mobile-btn" id="nav-mobile-btn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="nav-drawer" id="nav-drawer">
+  <a href="index.html">Home</a>
+  <a href="services.html">Services</a>
+  <a href="about.html">About</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="contact.html">Contact</a>
+  <a href="contact.html" class="drawer-cta">Get Started — Free Review</a>
+</div>
+
+<!-- ==================== PAGE HERO ==================== -->
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <span class="current">Contact</span>
+      </div>
+      <div class="section-label">Get Started</div>
+      <h1>Your Free Contract Review Starts Here</h1>
+      <p class="lead">Tell us about yourself and your NIL situation. We'll respond within 24 hours to schedule your consultation — no cost, no obligation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== INTAKE PROCESS ==================== -->
+<section class="section-sm bg-off-white">
+  <div class="container">
+    <div class="section-header centered fade-up">
+      <div class="section-label">Onboarding Process</div>
+      <h2>What Happens After You Reach Out</h2>
+    </div>
+    <div class="intake-steps fade-up">
+      <div class="intake-step">
+        <div class="intake-step-num">1</div>
+        <h4>Submit Your Inquiry</h4>
+        <p>Fill out the form with your details and current NIL situation. Takes under 3 minutes.</p>
+        <div class="intake-step-arrow">&#9654;</div>
+      </div>
+      <div class="intake-step">
+        <div class="intake-step-num">2</div>
+        <h4>24-Hour Response</h4>
+        <p>Your Client Relations Manager reaches out within one business day to confirm and schedule.</p>
+        <div class="intake-step-arrow">&#9654;</div>
+      </div>
+      <div class="intake-step">
+        <div class="intake-step-num">3</div>
+        <h4>Free Consultation</h4>
+        <p>A video call to review your current or pending contracts, discuss your goals, and answer questions.</p>
+        <div class="intake-step-arrow">&#9654;</div>
+      </div>
+      <div class="intake-step">
+        <div class="intake-step-num">4</div>
+        <h4>Onboarding &amp; Protection</h4>
+        <p>If you choose to proceed, we formalize your representation and begin monitoring your NIL deals immediately.</p>
+        <div class="intake-step-arrow">&#9654;</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONTACT SECTION ==================== -->
+<section class="section">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- Left: Info -->
+      <div class="fade-up">
+        <div class="section-label">Contact Us</div>
+        <h2>We're Here When You Need Us</h2>
+        <div class="divider"></div>
+        <p>We operate as a fully remote, digital-first agency. All consultations are conducted via secure video conference, and all document sharing uses encrypted cloud platforms — no in-person office required.</p>
+
+        <div class="response-badge mt-32">
+          <div class="dot"></div>
+          Responding within 24 business hours
+        </div>
+
+        <div class="contact-info-cards">
+          <div class="contact-info-card">
+            <div class="contact-info-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </div>
+            <div class="contact-info-text">
+              <h5>Email</h5>
+              <p>intake@nilfinancialagency.com</p>
+              <span>Primary contact for new inquiries</span>
+            </div>
+          </div>
+
+          <div class="contact-info-card">
+            <div class="contact-info-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div class="contact-info-text">
+              <h5>Consultations</h5>
+              <p>Secure Video Conference</p>
+              <span>Link provided upon scheduling confirmation</span>
+            </div>
+          </div>
+
+          <div class="contact-info-card">
+            <div class="contact-info-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="contact-info-text">
+              <h5>Business Hours</h5>
+              <p>Monday – Friday, 9AM – 6PM ET</p>
+              <span>Emergency contract reviews available 24/7</span>
+            </div>
+          </div>
+
+          <div class="contact-info-card">
+            <div class="contact-info-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <div class="contact-info-text">
+              <h5>Contract Submission</h5>
+              <p>Encrypted Secure Upload Portal</p>
+              <span>Provided after initial consultation is scheduled</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="who-we-help">
+          <h5>We Work With</h5>
+          <div class="who-tags">
+            <span class="who-tag">Division I Athletes</span>
+            <span class="who-tag">D1 Football</span>
+            <span class="who-tag">D1 Basketball</span>
+            <span class="who-tag">Olympic Sport Athletes</span>
+            <span class="who-tag">Transfer Portal Athletes</span>
+            <span class="who-tag">Athlete Parents &amp; Guardians</span>
+            <span class="who-tag">Emerging Brand Athletes</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Form -->
+      <div class="fade-up delay-2">
+        <div class="contact-form">
+          <h3 style="margin-bottom: 4px;">Request Your Free Consultation</h3>
+          <p style="font-size:0.88rem; margin-bottom: 0;">All fields marked * are required. Your information is encrypted and never shared.</p>
+
+          <form id="contact-form" novalidate>
+            <div class="form-section-label">Athlete Information</div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="first-name">First Name *</label>
+                <input type="text" id="first-name" name="first_name" placeholder="Jordan" required />
+              </div>
+              <div class="form-group">
+                <label for="last-name">Last Name *</label>
+                <input type="text" id="last-name" name="last_name" placeholder="Murray" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="your@email.com" required />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="sport">Sport *</label>
+                <select id="sport" name="sport" required>
+                  <option value="" disabled selected>Select your sport</option>
+                  <option>Football</option>
+                  <option>Men's Basketball</option>
+                  <option>Women's Basketball</option>
+                  <option>Baseball / Softball</option>
+                  <option>Soccer</option>
+                  <option>Track &amp; Field</option>
+                  <option>Swimming &amp; Diving</option>
+                  <option>Volleyball</option>
+                  <option>Wrestling</option>
+                  <option>Gymnastics</option>
+                  <option>Lacrosse</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="division">Division *</label>
+                <select id="division" name="division" required>
+                  <option value="" disabled selected>Select division</option>
+                  <option>Division I — Power 4 Conference</option>
+                  <option>Division I — Group of 5 Conference</option>
+                  <option>Division I — Other</option>
+                  <option>Division II</option>
+                  <option>Division III</option>
+                  <option>NAIA</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="school">Current School / Institution</label>
+              <input type="text" id="school" name="school" placeholder="University name" />
+            </div>
+
+            <div class="form-section-label">NIL Situation</div>
+
+            <div class="form-group">
+              <label for="inquiry-type">What brings you to us? *</label>
+              <select id="inquiry-type" name="inquiry_type" required>
+                <option value="" disabled selected>Select inquiry type</option>
+                <option>I have an NIL offer I need reviewed</option>
+                <option>I have multiple active NIL contracts</option>
+                <option>I'm entering the transfer portal</option>
+                <option>I need help with NIL tax / financial planning</option>
+                <option>I'm a parent / guardian seeking guidance</option>
+                <option>General inquiry about your services</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="nil-range">Estimated annual NIL earnings</label>
+              <select id="nil-range" name="nil_range">
+                <option value="" disabled selected>Select a range</option>
+                <option>Under $10,000</option>
+                <option>$10,000 – $25,000</option>
+                <option>$25,000 – $50,000</option>
+                <option>$50,000 – $100,000</option>
+                <option>$100,000 – $250,000</option>
+                <option>$250,000+</option>
+                <option>Not yet earning / first deal</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Tell us about your situation</label>
+              <textarea id="message" name="message" placeholder="Describe your current NIL situation, any specific contracts you need reviewed, compliance concerns, or questions you have for our team..."></textarea>
+            </div>
+
+            <div class="form-group" style="flex-direction: row; align-items: flex-start; gap: 12px; margin-bottom: 0;">
+              <input type="checkbox" id="consent" name="consent" style="width:18px; height:18px; margin-top:3px; flex-shrink:0; accent-color: var(--gold);" required />
+              <label for="consent" style="font-size:0.82rem; color:var(--text-light); font-weight:400; cursor:pointer;">I understand that submitting this form does not create a representation agreement. My information will be kept confidential and used only to respond to my inquiry.</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary form-submit">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              Submit Inquiry
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FAQ ==================== -->
+<section class="section bg-off-white" id="faq">
+  <div class="container">
+    <div class="section-header centered fade-up">
+      <div class="section-label">Frequently Asked Questions</div>
+      <h2>Common Questions, Direct Answers</h2>
+    </div>
+
+    <div style="max-width: 760px; margin: 0 auto;">
+      <div class="faq-list fade-up">
+
+        <div class="faq-item">
+          <button class="faq-question">
+            What exactly does your 5% commission cover?
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">The 5% commission covers the full suite of services: contract evaluation and negotiation, compliance monitoring, financial guidance, payment tracking, transfer lifecycle management, and the Guardian Filter™ standardized protection system. There are no add-on fees, no retainers, and no charges unless you're earning NIL income through our managed deals.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            I already have NIL contracts in place. Can you still help me?
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Yes. We frequently onboard athletes who already have active contracts. During your initial consultation, we conduct a full audit of your existing agreements — identifying compliance risks, unfavorable terms, renegotiation opportunities, and upcoming renewals. We then build a lifecycle management plan around your current portfolio.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            I'm entering the transfer portal. What do I need to know about my NIL contracts?
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Transferring creates significant NIL contract complexity. State NIL laws vary, conference rules differ, and your existing contracts may have conflicting exclusivity or geographic terms. Without proper review, you could unknowingly breach active agreements or lose income. We specialize in this scenario — contact us before you finalize a transfer destination so we can review everything proactively.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            What's the difference between you and my university's NIL compliance office?
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">University NIL offices are prohibited by NCAA rules from representing athletes in negotiations — their role is rule education and compliance disclosure, not advocacy for your interests. They can tell you if a deal complies; they cannot negotiate better terms for you, provide financial coaching, or track your payments. We do all of that, exclusively on your behalf.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            How do you handle urgent or time-sensitive contract offers?
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Our standard SLA guarantees a 48–72 hour contract review turnaround. For active clients with time-sensitive situations — a signing deadline, a deal that expires, or a compliance conflict before an upcoming transfer — we provide emergency review support and rapid-response messaging to ensure you never miss a critical window.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            I'm a parent or guardian — can I reach out on behalf of my athlete?
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Absolutely. We recognize that parents and guardians are often the primary decision-makers in NIL matters, particularly for younger or less experienced athletes. Our Client Relations Manager is experienced in working with families, and we structure our communications and consultations to include whoever the athlete designates as their support system.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            How do you protect my personal and financial information?
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">We operate exclusively on encrypted cloud platforms with multi-factor authentication and role-based access controls. Contract documents and financial data are stored in a dedicated contract management system with version control. We engage professional cybersecurity consultants to conduct regular audits and maintain a formal breach response protocol. Your data is never shared with third parties without explicit consent.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            Do you work with athletes in any sport, or only revenue sports?
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">We work with athletes across all college sports. Our initial growth focus is on high-profile revenue sport athletes — Division I football and basketball — because they face the most complex NIL situations. However, we actively serve emerging brand athletes in non-revenue sports who are building NIL income and need professional protection at the outset of their journey.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CTA BANNER ==================== -->
+<section class="cta-banner">
+  <div class="container">
+    <h2>Don't Sign Another Contract Unprotected</h2>
+    <p>Every day without professional representation is a day your NIL income and eligibility are exposed. Schedule your free consultation and let us review what you have.</p>
+    <div class="cta-actions">
+      <a href="#contact-form" class="btn btn-primary btn-lg">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        Submit Your Inquiry
+      </a>
+      <a href="services.html" class="btn btn-secondary">Learn About Our Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-main">NIL Financial</span>
+        <span class="logo-sub">Management Agency LLC</span>
+        <p>The athlete-first NIL contract authority. Professional contract protection, compliance monitoring, and financial guidance for college athletes.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="services.html">Contract Negotiation</a></li>
+          <li><a href="services.html">Compliance Monitoring</a></li>
+          <li><a href="services.html">Financial Guidance</a></li>
+          <li><a href="services.html">Payment Tracking</a></li>
+          <li><a href="services.html">Transfer Management</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="about.html#team">Leadership Team</a></li>
+          <li><a href="about.html#values">Our Values</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Get Started</h5>
+        <ul>
+          <li><a href="contact.html">Free Contract Review</a></li>
+          <li><a href="contact.html">Schedule Consultation</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 NIL Financial Management Agency LLC. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Compliance Disclosure</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

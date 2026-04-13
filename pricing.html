@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing — NIL Financial Management Agency</title>
+  <meta name="description" content="Simple, transparent 5% commission on managed NIL earnings. No retainers, no hidden fees. See how we compare and what the financials look like." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 32px;
+      align-items: start;
+      margin-bottom: 80px;
+    }
+    .pricing-whats-included {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-xl);
+      padding: 48px;
+      box-shadow: var(--shadow-md);
+    }
+    .pricing-whats-included h3 { margin-bottom: 8px; }
+    .pricing-whats-included > p { margin-bottom: 28px; }
+    .included-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .included-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .included-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .included-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(200,168,75,0.12);
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 800;
+      margin-top: 1px;
+    }
+    .included-item strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .included-item span {
+      font-size: 0.82rem;
+      color: var(--text-light);
+    }
+
+    /* Example calc */
+    .calc-box {
+      background: var(--gold-pale);
+      border: 1px solid rgba(200,168,75,0.3);
+      border-radius: var(--radius-xl);
+      padding: 36px;
+      margin-top: 32px;
+    }
+    .calc-box h4 { margin-bottom: 20px; color: var(--navy); }
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(200,168,75,0.2);
+      font-size: 0.9rem;
+    }
+    .calc-row:last-child { border-bottom: none; font-weight: 700; font-size: 1rem; }
+    .calc-row .label { color: var(--text-light); }
+    .calc-row .value { color: var(--navy); font-weight: 600; }
+    .calc-row.total .label { color: var(--navy); font-weight: 700; }
+    .calc-row.total .value { color: var(--gold); font-size: 1.2rem; }
+
+    @media (max-width: 768px) {
+      .pricing-grid { grid-template-columns: 1fr; }
+      .pricing-highlight { padding: 36px 24px; }
+      .pricing-whats-included { padding: 32px 24px; }
+    }
+    @media (max-width: 480px) {
+      .economics-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav id="navbar" class="light-page">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-main">NIL Financial</span>
+      <span class="logo-sub">Management Agency</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+      <a href="pricing.html" class="active">Pricing</a>
+      <a href="contact.html">Contact</a>
+      <a href="contact.html" class="nav-cta">Get Started</a>
+    </div>
+    <button class="nav-mobile-btn" id="nav-mobile-btn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="nav-drawer" id="nav-drawer">
+  <a href="index.html">Home</a>
+  <a href="services.html">Services</a>
+  <a href="about.html">About</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="contact.html">Contact</a>
+  <a href="contact.html" class="drawer-cta">Get Started — Free Review</a>
+</div>
+
+<!-- ==================== PAGE HERO ==================== -->
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <span class="current">Pricing</span>
+      </div>
+      <div class="section-label">Transparent Pricing</div>
+      <h1>One Rate. Everything Included. No Surprises.</h1>
+      <p class="lead">A flat 5% commission on the NIL earnings we manage for you. That's it. No retainers, no hidden fees, no upsell packages — ever.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PRICING MAIN ==================== -->
+<section class="section">
+  <div class="container">
+    <div class="pricing-grid">
+
+      <!-- Pricing Highlight Card -->
+      <div class="pricing-highlight fade-up">
+        <div class="pricing-badge">Our Commission Model</div>
+        <div class="pricing-rate"><span>%</span>5</div>
+        <div class="pricing-subtitle">of NIL earnings we directly manage on your behalf</div>
+
+        <p style="color:rgba(255,255,255,0.65); font-size:0.95rem; line-height:1.7; position:relative;">Our fee structure is intentionally simple and fully aligned with your success. We earn more only when we negotiate better deals for you. There are no upfront payments, no monthly retainers, and no fees unless you're earning.</p>
+
+        <div class="pricing-features">
+          <div class="pricing-feature">
+            <div class="check">✓</div>
+            <span>Contract evaluation &amp; negotiation</span>
+          </div>
+          <div class="pricing-feature">
+            <div class="check">✓</div>
+            <span>Real-time compliance monitoring</span>
+          </div>
+          <div class="pricing-feature">
+            <div class="check">✓</div>
+            <span>Financial guidance &amp; coaching</span>
+          </div>
+          <div class="pricing-feature">
+            <div class="check">✓</div>
+            <span>Payment tracking &amp; income management</span>
+          </div>
+          <div class="pricing-feature">
+            <div class="check">✓</div>
+            <span>Transfer lifecycle management</span>
+          </div>
+          <div class="pricing-feature">
+            <div class="check">✓</div>
+            <span>Guardian Filter™ contract review</span>
+          </div>
+          <div class="pricing-feature">
+            <div class="check">✓</div>
+            <span>Tax readiness &amp; reserve fund setup</span>
+          </div>
+          <div class="pricing-feature">
+            <div class="check">✓</div>
+            <span>Licensed legal oversight on all deals</span>
+          </div>
+          <div class="pricing-feature">
+            <div class="check">✓</div>
+            <span>48–72 hour contract turnaround SLA</span>
+          </div>
+          <div class="pricing-feature">
+            <div class="check">✓</div>
+            <span>Dedicated Client Relations Manager</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- What's Included + Calc -->
+      <div>
+        <div class="pricing-whats-included fade-up delay-2">
+          <h3>What Does 5% Actually Mean?</h3>
+          <p>At the industry's lowest commission rate, you keep significantly more of every deal — while receiving more comprehensive protection than agencies charging twice as much.</p>
+          <div class="included-list">
+            <div class="included-item">
+              <div class="included-check">✓</div>
+              <div>
+                <strong>You earn: $50,000 in NIL income</strong>
+                <span>Agency fee: $2,500 &nbsp;|&nbsp; You keep: $47,500</span>
+              </div>
+            </div>
+            <div class="included-item">
+              <div class="included-check">✓</div>
+              <div>
+                <strong>You earn: $75,000 in NIL income</strong>
+                <span>Agency fee: $3,750 &nbsp;|&nbsp; You keep: $71,250</span>
+              </div>
+            </div>
+            <div class="included-item">
+              <div class="included-check">✓</div>
+              <div>
+                <strong>You earn: $100,000 in NIL income</strong>
+                <span>Agency fee: $5,000 &nbsp;|&nbsp; You keep: $95,000</span>
+              </div>
+            </div>
+            <div class="included-item">
+              <div class="included-check">✓</div>
+              <div>
+                <strong>Compare: 15% competitor on $75K</strong>
+                <span>Their fee: $11,250 &nbsp;|&nbsp; You keep: $63,750 — $7,500 less</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-box fade-up delay-3">
+          <h4>The Real Cost of "Cheaper" Agents</h4>
+          <div class="calc-row">
+            <span class="label">Your NIL earnings (example)</span>
+            <span class="value">$75,000</span>
+          </div>
+          <div class="calc-row">
+            <span class="label">Industry avg. commission (15%)</span>
+            <span class="value" style="color:#E53E3E">-$11,250</span>
+          </div>
+          <div class="calc-row">
+            <span class="label">Our commission (5%)</span>
+            <span class="value" style="color:#38A169">-$3,750</span>
+          </div>
+          <div class="calc-row total">
+            <span class="label">You save with us</span>
+            <span class="value">$7,500/yr</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comparison Table -->
+    <div class="section-header centered fade-up">
+      <div class="section-label">Market Comparison</div>
+      <h2>How We Stack Up Against Alternatives</h2>
+      <p>Across fee structure, service depth, and ethical standards — the comparison is clear.</p>
+    </div>
+
+    <div class="fade-up" style="overflow-x: auto; margin-bottom: 80px;">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Criteria</th>
+            <th>NIL Financial Agency</th>
+            <th>Traditional NIL Agents</th>
+            <th>University NIL Office</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Commission / Cost</td>
+            <td class="highlighted-col"><strong style="color:#C8A84B">5% — Transparent</strong></td>
+            <td>10–20% Commission</td>
+            <td>Free (limited scope)</td>
+          </tr>
+          <tr>
+            <td>Contract Negotiation</td>
+            <td class="highlighted-col"><span class="check-yes">✓</span> Standardized + licensed</td>
+            <td><span class="check-partial">Variable quality</span></td>
+            <td><span class="check-no">✗</span> Not permitted</td>
+          </tr>
+          <tr>
+            <td>Compliance Monitoring</td>
+            <td class="highlighted-col"><span class="check-yes">✓</span> Real-time, all jurisdictions</td>
+            <td><span class="check-partial">Inconsistent</span></td>
+            <td><span class="check-yes">✓</span> Rules education only</td>
+          </tr>
+          <tr>
+            <td>Financial &amp; Tax Guidance</td>
+            <td class="highlighted-col"><span class="check-yes">✓</span> Contract-tied coaching</td>
+            <td><span class="check-no">✗</span> Rarely included</td>
+            <td><span class="check-no">✗</span> Not available</td>
+          </tr>
+          <tr>
+            <td>Payment Tracking</td>
+            <td class="highlighted-col"><span class="check-yes">✓</span> Full income management</td>
+            <td><span class="check-partial">Sometimes</span></td>
+            <td><span class="check-no">✗</span> Not available</td>
+          </tr>
+          <tr>
+            <td>Transfer Portal Support</td>
+            <td class="highlighted-col"><span class="check-yes">✓</span> Complete lifecycle</td>
+            <td><span class="check-no">✗</span> Coverage lost on transfer</td>
+            <td><span class="check-no">✗</span> Ends at transfer</td>
+          </tr>
+          <tr>
+            <td>Ethical Code of Conduct</td>
+            <td class="highlighted-col"><span class="check-yes">✓</span> Formal written policy</td>
+            <td><span class="check-partial">Varies widely</span></td>
+            <td><span class="check-yes">✓</span> Institutional policy</td>
+          </tr>
+          <tr>
+            <td>Licensed Legal Review</td>
+            <td class="highlighted-col"><span class="check-yes">✓</span> Every contract</td>
+            <td><span class="check-partial">Sometimes outsourced</span></td>
+            <td><span class="check-no">✗</span> Cannot represent athletes</td>
+          </tr>
+          <tr>
+            <td>Athlete Incentive Alignment</td>
+            <td class="highlighted-col"><span class="check-yes">✓</span> Earn more = we earn more</td>
+            <td><span class="check-partial">Volume-focused</span></td>
+            <td><span class="check-yes">✓</span> Non-profit mission</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CTA BANNER ==================== -->
+<section class="cta-banner">
+  <div class="container">
+    <h2>Pay Only When You Earn</h2>
+    <p>No upfront costs. No monthly fees. Our 5% commission means we're only compensated when we successfully manage and improve your NIL income. Schedule a free initial consultation to get started.</p>
+    <div class="cta-actions">
+      <a href="contact.html" class="btn btn-primary btn-lg">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        Start Your Free Review
+      </a>
+      <a href="services.html" class="btn btn-secondary">See All Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-main">NIL Financial</span>
+        <span class="logo-sub">Management Agency LLC</span>
+        <p>The athlete-first NIL contract authority. Professional contract protection, compliance monitoring, and financial guidance for college athletes.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="services.html">Contract Negotiation</a></li>
+          <li><a href="services.html">Compliance Monitoring</a></li>
+          <li><a href="services.html">Financial Guidance</a></li>
+          <li><a href="services.html">Payment Tracking</a></li>
+          <li><a href="services.html">Transfer Management</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="about.html#team">Leadership Team</a></li>
+          <li><a href="about.html#values">Our Values</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Get Started</h5>
+        <ul>
+          <li><a href="contact.html">Free Contract Review</a></li>
+          <li><a href="contact.html">Schedule Consultation</a></li>
+          <li><a href="contact.html#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 NIL Financial Management Agency LLC. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Compliance Disclosure</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
